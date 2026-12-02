@@ -2,25 +2,21 @@
 	"schemaVersion": 1,
 	"id": "skynyx",
 	"version": "${version}",
-	"name": "SkyNyx",
-	"description": "SkyNyx - a Fabric mod for Minecraft 26.3.",
+	"name": "SkyNyx Skyblock",
+	"description": "A premium skyblock experience. One block. Infinite possibilities.",
 	"authors": [
-		"QuantFerox"
+		"SkyNyx Team"
 	],
 	"contact": {},
-	"license": "CC0-1.0",
+	"license": "MIT",
 	"icon": "assets/skynyx/icon.png",
-	"accessWidener": "skynyx.accesswidener",
 	"environment": "*",
 	"entrypoints": {
 		"main": [
-			"dev.quantferox.SkyNyx"
+			"dev.skynyx.SkyNyxMod"
 		],
 		"client": [
-			"dev.quantferox.client.SkyNyxClient"
-		],
-		"fabric-datagen": [
-			"dev.quantferox.client.SkyNyxDataGenerator"
+			"dev.skynyx.client.SkyNyxClientMod"
 		]
 	},
 	"mixins": [

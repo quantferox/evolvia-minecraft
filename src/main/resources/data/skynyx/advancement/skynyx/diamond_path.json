@@ -1,0 +1,17 @@
+{
+  "display": {
+    "icon": {"id": "minecraft:diamond"},
+    "title": {"translate": "advancements.skynyx.diamond_path.title"},
+    "description": {"translate": "advancements.skynyx.diamond_path.description"},
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true
+  },
+  "parent": "skynyx:skynyx/iron_dawn",
+  "criteria": {
+    "get_diamond": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {"items": [{"items": "minecraft:diamond"}]}
+    }
+  }
+}

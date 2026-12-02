@@ -1,12 +1,8 @@
 {
 	"required": true,
-	"package": "dev.quantferox.client.mixin",
+	"package": "dev.skynyx.client.mixin",
 	"compatibilityLevel": "JAVA_25",
-	"client": [
-		"ExampleClientMixin",
-		"PresetEditorMixin",
-		"WorldTypeEntryMixin"
-	],
+	"client": [],
 	"injectors": {
 		"defaultRequire": 1
 	},
