@@ -4,17 +4,22 @@ import com.mojang.serialization.Codec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import dev.skynyx.SkyNyxMod;
 import dev.skynyx.config.SkyNyxConfig;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.Identifier;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.util.RandomSource;
 import net.minecraft.util.datafix.DataFixTypes;
+import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.saveddata.SavedData;
 import net.minecraft.world.level.saveddata.SavedDataType;
-import net.minecraft.world.level.storage.ValueInput;
-import net.minecraft.world.level.storage.ValueOutput;
 
 /**
  * Persistent singleton that tracks all progression state for one SkyNyx world.
  * Stored via Minecraft's SavedData / SavedDataType mechanism — survives world reloads.
+ *
+ * <p>Key design: stores {@code nextBlock} — the block that will be dropped AND displayed
+ * on the next magic block break. This drives both the drop mechanic and the visual appearance.
  */
 public final class ProgressionManager extends SavedData {
 
@@ -26,7 +31,10 @@ public final class ProgressionManager extends SavedData {
             instance.group(
                     Codec.LONG.optionalFieldOf("totalMagicBreaks", 0L).forGetter(m -> m.totalMagicBreaks),
                     Codec.INT.optionalFieldOf("placedBlockCount", 0).forGetter(m -> m.placedBlockCount),
-                    Codec.BOOL.optionalFieldOf("merchantUnlocked", false).forGetter(m -> m.merchantUnlocked)
+                    Codec.BOOL.optionalFieldOf("merchantUnlocked", false).forGetter(m -> m.merchantUnlocked),
+                    Codec.BOOL.optionalFieldOf("welcomeShown", false).forGetter(m -> m.welcomeShown),
+                    Codec.INT.optionalFieldOf("lastMerchantTradeHash", 0).forGetter(m -> m.lastMerchantTradeHash),
+                    Codec.STRING.optionalFieldOf("nextBlock", "minecraft:dirt").forGetter(m -> m.nextBlockId)
             ).apply(instance, ProgressionManager::fromCodec)
     );
 
@@ -34,35 +42,42 @@ public final class ProgressionManager extends SavedData {
             Identifier.fromNamespaceAndPath(SkyNyxMod.MOD_ID, "progression"),
             ProgressionManager::new,
             CODEC,
-            DataFixTypes.SAVED_DATA_RANDOM_SEQUENCES // closest general type
+            DataFixTypes.SAVED_DATA_RANDOM_SEQUENCES
     );
 
     // -------------------------------------------------------------------------
     // State
     // -------------------------------------------------------------------------
 
-    private long totalMagicBreaks;
-    private int placedBlockCount;
+    private long    totalMagicBreaks;
+    private int     placedBlockCount;
     private boolean merchantUnlocked;
+    private boolean welcomeShown;
+    private int     lastMerchantTradeHash;
+    /** ResourceLocation string of the block that will drop AND be displayed next. */
+    private String  nextBlockId;
 
     private ProgressionManager() {
-        this(0L, 0, false);
+        this(0L, 0, false, false, 0, "minecraft:dirt");
     }
 
-    private ProgressionManager(long totalMagicBreaks, int placedBlockCount, boolean merchantUnlocked) {
-        this.totalMagicBreaks = totalMagicBreaks;
-        this.placedBlockCount = placedBlockCount;
-        this.merchantUnlocked = merchantUnlocked;
+    private ProgressionManager(long totalMagicBreaks, int placedBlockCount,
+                                boolean merchantUnlocked, boolean welcomeShown,
+                                int lastMerchantTradeHash, String nextBlockId) {
+        this.totalMagicBreaks      = totalMagicBreaks;
+        this.placedBlockCount      = placedBlockCount;
+        this.merchantUnlocked      = merchantUnlocked;
+        this.welcomeShown          = welcomeShown;
+        this.lastMerchantTradeHash = lastMerchantTradeHash;
+        this.nextBlockId           = nextBlockId;
     }
 
-    private static ProgressionManager fromCodec(long breaks, int placed, boolean merchant) {
-        return new ProgressionManager(breaks, placed, merchant);
+    private static ProgressionManager fromCodec(long breaks, int placed,
+                                                 boolean merchant, boolean welcome,
+                                                 int tradeHash, String nextBlock) {
+        return new ProgressionManager(breaks, placed, merchant, welcome, tradeHash, nextBlock);
     }
 
-    /**
-     * Retrieves or creates the ProgressionManager for the given server level.
-     * Always use this factory method.
-     */
     public static ProgressionManager get(ServerLevel level) {
         return level.getDataStorage().computeIfAbsent(TYPE);
     }
@@ -71,10 +86,7 @@ public final class ProgressionManager extends SavedData {
     // Core progression logic
     // -------------------------------------------------------------------------
 
-    /**
-     * Called when the player breaks the magic block.
-     * @return break count BEFORE this break (used for interval checks)
-     */
+    /** Called when the player breaks the magic block. Returns break count BEFORE this break. */
     public long onMagicBlockBroken() {
         long previous = totalMagicBreaks;
         totalMagicBreaks++;
@@ -85,6 +97,32 @@ public final class ProgressionManager extends SavedData {
     public void onBlockPlaced() {
         placedBlockCount++;
         setDirty();
+    }
+
+    // -------------------------------------------------------------------------
+    // Next block management
+    // -------------------------------------------------------------------------
+
+    /**
+     * Returns the block that will drop (and is currently displayed) on the magic block.
+     * Falls back to DIRT if the stored id is invalid.
+     */
+    public Block getNextBlock() {
+        Identifier id = Identifier.tryParse(nextBlockId);
+        if (id == null) return Blocks.DIRT;
+        return BuiltInRegistries.BLOCK.getValue(id);
+    }
+
+    /**
+     * Rolls and stores the next block from the current stage pool.
+     * Call after a break to pre-determine what appears next.
+     */
+    public Block rollNextBlock(RandomSource random) {
+        int stage = getCurrentStageNumber();
+        Block next = BlockPool.randomBlock(stage, random);
+        nextBlockId = BuiltInRegistries.BLOCK.getKey(next).toString();
+        setDirty();
+        return next;
     }
 
     // -------------------------------------------------------------------------
@@ -139,6 +177,24 @@ public final class ProgressionManager extends SavedData {
 
     public void setMerchantUnlocked(boolean value) {
         merchantUnlocked = value;
+        setDirty();
+    }
+
+    public boolean isWelcomeShown() {
+        return welcomeShown;
+    }
+
+    public void setWelcomeShown() {
+        welcomeShown = true;
+        setDirty();
+    }
+
+    public int getLastMerchantTradeHash() {
+        return lastMerchantTradeHash;
+    }
+
+    public void setLastMerchantTradeHash(int hash) {
+        lastMerchantTradeHash = hash;
         setDirty();
     }
 

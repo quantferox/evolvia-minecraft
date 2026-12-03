@@ -228,9 +228,9 @@ public final class StageRegistry {
         ));
 
         // Stage 20 — threshold 22000
+        // END_STONE_BRICKS excluded — crafted derivative
         add(20, 22_000, List.of(
-                Blocks.END_STONE,
-                Blocks.END_STONE_BRICKS
+                Blocks.END_STONE
         ));
 
         // Stage 21 — threshold 24000
@@ -246,10 +246,9 @@ public final class StageRegistry {
         ));
 
         // Stage 23 — threshold 28000
+        // PRISMARINE_BRICKS and DARK_PRISMARINE excluded — crafted derivatives
         add(23, 28_000, List.of(
                 Blocks.PRISMARINE,
-                Blocks.PRISMARINE_BRICKS,
-                Blocks.DARK_PRISMARINE,
                 Blocks.SEA_LANTERN,
                 Blocks.TUBE_CORAL_BLOCK,
                 Blocks.BRAIN_CORAL_BLOCK,
@@ -286,11 +285,12 @@ public final class StageRegistry {
         ));
 
         // Stage 27 — threshold 36000
+        // TUFF_BRICKS and CHISELED_TUFF excluded — crafted derivatives
+        // CUT_COPPER/CHISELED_COPPER are only unoxidized base variants
         add(27, 36_000, List.of(
-                Blocks.CHISELED_COPPER.weathering().unaffected(),
+                Blocks.COPPER_BLOCK.weathering().unaffected(),
                 Blocks.CUT_COPPER.weathering().unaffected(),
-                Blocks.TUFF_BRICKS,
-                Blocks.CHISELED_TUFF
+                Blocks.TUFF
         ));
 
         // Stage 28 — threshold 38000

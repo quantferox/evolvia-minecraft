@@ -9,9 +9,9 @@
   },
   "parent": "skynyx:skynyx/end_traveler",
   "criteria": {
-    "get_netherite": {
+    "get_netherite_block": {
       "trigger": "minecraft:inventory_changed",
-      "conditions": {"items": [{"items": "minecraft:netherite_scrap"}]}
+      "conditions": {"items": [{"items": "minecraft:netherite_block"}]}
     }
   }
 }

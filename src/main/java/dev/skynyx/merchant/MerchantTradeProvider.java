@@ -34,7 +34,13 @@ public final class MerchantTradeProvider {
                 .filter(t -> t.minStage() <= currentStage)
                 .toList();
 
-        List<TradeDef> selected = selectTrades(catalog, eligible, random);
+        // Load previous trade hash from server level to support anti-repeat across restarts
+        int previousHash = 0;
+        if (trader.level() instanceof net.minecraft.server.level.ServerLevel sl) {
+            previousHash = dev.skynyx.progression.ProgressionManager.get(sl).getLastMerchantTradeHash();
+        }
+
+        List<TradeDef> selected = selectTrades(catalog, eligible, random, previousHash);
 
         MerchantOffers offers = new MerchantOffers();
         for (TradeDef trade : selected) {
@@ -42,11 +48,15 @@ public final class MerchantTradeProvider {
         }
         trader.overrideOffers(offers);
 
-        // Remember selected indices for anti-repeat next time
-        lastTradeIndices.clear();
-        for (TradeDef t : selected) {
-            lastTradeIndices.add(catalog.indexOf(t));
+        // Persist new hash
+        int newHash = selected.stream().mapToInt(t -> catalog.indexOf(t)).sum();
+        if (trader.level() instanceof net.minecraft.server.level.ServerLevel sl) {
+            dev.skynyx.progression.ProgressionManager.get(sl).setLastMerchantTradeHash(newHash);
         }
+
+        // Also update runtime cache
+        lastTradeIndices.clear();
+        for (TradeDef t : selected) lastTradeIndices.add(catalog.indexOf(t));
 
         SkyNyxMod.LOGGER.info("[SkyNyx] Merchant received {} trades for stage {}", selected.size(), currentStage);
     }
@@ -55,7 +65,8 @@ public final class MerchantTradeProvider {
     // Selection
     // -------------------------------------------------------------------------
 
-    private static List<TradeDef> selectTrades(List<TradeDef> catalog, List<TradeDef> eligible, RandomSource random) {
+    private static List<TradeDef> selectTrades(List<TradeDef> catalog, List<TradeDef> eligible,
+                                                RandomSource random, int previousHash) {
         int targetCount  = SkyNyxConfig.get().merchantTradeCount;
         int minDifferent = SkyNyxConfig.get().merchantMinDifferentTrades;
 

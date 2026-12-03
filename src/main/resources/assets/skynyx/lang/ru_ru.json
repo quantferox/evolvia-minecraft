@@ -70,5 +70,21 @@
   "advancements.skynyx.portal_frame.title": "Дорога к Концу",
   "advancements.skynyx.portal_frame.description": "Купи рамку Энд-портала у SkyNyx Торговца.",
   "advancements.skynyx.dragon_slayer.title": "Победитель Дракона",
-  "advancements.skynyx.dragon_slayer.description": "Убей Эндер Дракона."
+  "advancements.skynyx.dragon_slayer.description": "Убей Эндер Дракона.",
+  "advancements.skynyx.beacon_active.title": "Маяк",
+  "advancements.skynyx.beacon_active.description": "Построй и активируй маяк.",
+  "advancements.skynyx.portal_frame.title": "Дорога к Концу",
+  "advancements.skynyx.portal_frame.description": "Получи рамку Энд-портала.",
+  "advancements.skynyx.nether_portal.title": "Незерный ветеран",
+  "advancements.skynyx.nether_portal.description": "Зайди в Незер.",
+  "advancements.skynyx.final_stage.title": "На пороге вечности",
+  "advancements.skynyx.final_stage.description": "Достигни этапа 32.",
+  "advancements.skynyx.deep_dark.title": "Бездна",
+  "advancements.skynyx.deep_dark.description": "Получи первый блок Скалка.",
+  "advancements.skynyx.first_night.title": "Выживший",
+  "advancements.skynyx.first_night.description": "Переживи первую ночь.",
+  "advancements.skynyx.first_enchant.title": "Зачарователь",
+  "advancements.skynyx.first_enchant.description": "Зачаруй первый предмет.",
+  "advancements.skynyx.gold_rush.title": "Золотая лихорадка",
+  "advancements.skynyx.gold_rush.description": "Получи золотую руду."
 }

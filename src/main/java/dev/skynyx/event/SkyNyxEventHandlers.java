@@ -1,7 +1,6 @@
 package dev.skynyx.event;
 
 import dev.skynyx.SkyNyxMod;
-import dev.skynyx.block.SkyNyxBlocks;
 import dev.skynyx.bonus.BonusChestHandler;
 import dev.skynyx.config.SkyNyxConfig;
 import dev.skynyx.merchant.SkyNyxMerchantSpawner;
@@ -104,6 +103,12 @@ public final class SkyNyxEventHandlers {
         SkyNyxChunkGenerator.generateStartPlatform(overworld);
         SkyNyxMarker.mark(overworld);
 
+        // Pre-roll the first block so the magic block shows the right visual immediately
+        ProgressionManager pm = ProgressionManager.get(overworld);
+        Block firstBlock = pm.rollNextBlock(overworld.getRandom());
+        // Replace magic block at spawn with the visual of the first block
+        overworld.setBlockAndUpdate(new BlockPos(0, 70, 0), firstBlock.defaultBlockState());
+
         // Set world spawn point to 0,71,0
         if (overworld.getLevelData() instanceof WritableLevelData wd) {
             wd.setSpawn(LevelData.RespawnData.of(Level.OVERWORLD, new BlockPos(0, 71, 0), 0f, 0f));
@@ -127,6 +132,19 @@ public final class SkyNyxEventHandlers {
         if (!(player.level() instanceof ServerLevel serverLevel)) return;
         if (!isSkyNyxWorld(serverLevel)) return;
 
+        ProgressionManager pm = ProgressionManager.get(serverLevel);
+
+        // Welcome sequence fires only on the very first join
+        if (!pm.isWelcomeShown()) {
+            pm.setWelcomeShown();
+            sendWelcome(player, serverLevel);
+        }
+
+        // HUD sync on every join
+        SkyNyxPackets.sendHudSync(player, serverLevel);
+    }
+
+    private static void sendWelcome(ServerPlayer player, ServerLevel serverLevel) {
         // Title
         player.connection.send(new ClientboundSetTitlesAnimationPacket(20, 60, 20));
         player.connection.send(new ClientboundSetTitleTextPacket(
@@ -141,9 +159,6 @@ public final class SkyNyxEventHandlers {
                 "§6§l[SkyNyx]§r §7Совет: §fПострой платформу, затем торгуй с §6✦ SkyNyx Merchant ✦§f."));
         player.sendSystemMessage(Component.literal(
                 "§6§l[SkyNyx]§r §7Тебя ждут §b32 этапа§7 прогрессии. Пройди их все."));
-
-        // HUD initial sync
-        SkyNyxPackets.sendHudSync(player, serverLevel);
 
         // Fireworks
         spawnWelcomeFireworks(serverLevel, player.blockPosition());
@@ -187,49 +202,66 @@ public final class SkyNyxEventHandlers {
         // Chest restoration: when player breaks the stage-bonus chest, restore magic block
         if (state.getBlock() == Blocks.CHEST && level instanceof ServerLevel sl
                 && SkyNyxMarker.isPresent(sl)) {
-            // Only restore at the magic block spawn position
             if (pos.equals(new BlockPos(0, 70, 0))) {
-                sl.setBlockAndUpdate(pos, SkyNyxBlocks.MAGIC_BLOCK.defaultBlockState());
+                // Restore with the correct next-block visual
+                Block nextVisual = ProgressionManager.get(sl).getNextBlock();
+                sl.setBlockAndUpdate(pos, nextVisual.defaultBlockState());
                 return;
             }
         }
 
-        if (!(state.getBlock() instanceof dev.skynyx.block.MagicBlock)) return;
         if (!(playerEntity instanceof ServerPlayer player)) return;
+
+        // Magic block identity: position 0,70,0 in a SkyNyx world
+        // (the block visually looks like the next drop, not like MagicBlock itself)
+        boolean isMagicBlockPos = pos.equals(new BlockPos(0, 70, 0))
+                && level instanceof ServerLevel sl2
+                && SkyNyxMarker.isPresent(sl2)
+                && !(state.getBlock() == Blocks.CHEST); // chest restoration already handled above
+        if (!isMagicBlockPos) return;
 
         ServerLevel serverLevel = (ServerLevel) level;
         ProgressionManager progression = ProgressionManager.get(serverLevel);
 
+        // ── 1. What drops: the block that was pre-determined last break ───────
+        Block toDrop = progression.getNextBlock();
+
+        // ── 2. Record the break ───────────────────────────────────────────────
         long breaksBefore = progression.onMagicBlockBroken();
         long totalBreaks  = progression.getTotalMagicBreaks();
-        int  currentStage = progression.getCurrentStageNumber();
 
-        // Drop from pool
-        Block toDrop = BlockPool.randomBlock(currentStage, serverLevel.getRandom());
-        Block.dropResources(toDrop.defaultBlockState(), serverLevel, pos);
+        // ── 3. Roll the NEXT block (shown on new magic block after respawn) ───
+        Block nextVisual = progression.rollNextBlock(serverLevel.getRandom());
 
-        // Respawn magic block immediately
-        serverLevel.setBlockAndUpdate(pos, SkyNyxBlocks.MAGIC_BLOCK.defaultBlockState());
+        // ── 4. Drop the item directly (no loot table — avoids silk touch / tool issues) ──
+        net.minecraft.world.item.ItemStack dropStack = new net.minecraft.world.item.ItemStack(toDrop.asItem());
+        if (!dropStack.isEmpty()) {
+            var itemEntity = new net.minecraft.world.entity.item.ItemEntity(
+                    serverLevel,
+                    pos.getX() + 0.5, pos.getY() + 0.5, pos.getZ() + 0.5,
+                    dropStack
+            );
+            itemEntity.setDefaultPickUpDelay();
+            serverLevel.addFreshEntity(itemEntity);
+        }
 
-        // Stage advancement
-        if (progression.justUnlockedStage(breaksBefore)) {
+        // ── 5. Respawn magic block looking like the NEXT block ────────────────
+        serverLevel.setBlockAndUpdate(pos, nextVisual.defaultBlockState());
+
+        // ── 6. Stage advancement (before chest to avoid overwrite) ────────────
+        boolean stageJustUnlocked = progression.justUnlockedStage(breaksBefore);
+        if (stageJustUnlocked) {
             handleStageUnlock(serverLevel, player, progression.getCurrentStageNumber(), pos);
         }
 
-        // Random bonus chest every 100 breaks (32% chance) — also in Endless mode
-        int interval = SkyNyxConfig.get().bonusChestInterval;      // 100
-        int chance   = SkyNyxConfig.get().bonusChestChancePercent; // 32
-        if (totalBreaks % interval == 0
-                && serverLevel.getRandom().nextInt(100) < chance) {
-            BonusChestHandler.spawnRandom(serverLevel, pos, player);
-        }
+        // ── 7. No random chest (design decision: only stage-up chest) ───────
 
-        // Merchant spawn every 100 breaks
+        // ── 8. Merchant spawn every 100 breaks ───────────────────────────────
         if (progression.isMerchantSpawnMilestone()) {
             SkyNyxMerchantSpawner.trySpawn(serverLevel, pos);
         }
 
-        // Sync HUD
+        // ── 9. Sync HUD ───────────────────────────────────────────────────────
         SkyNyxPackets.sendHudSync(player, serverLevel);
     }
 

@@ -70,5 +70,21 @@
   "advancements.skynyx.portal_frame.title": "Road to the End",
   "advancements.skynyx.portal_frame.description": "Purchase an End Portal Frame from the SkyNyx Merchant.",
   "advancements.skynyx.dragon_slayer.title": "Dragon Slayer",
-  "advancements.skynyx.dragon_slayer.description": "Defeat the Ender Dragon."
+  "advancements.skynyx.dragon_slayer.description": "Defeat the Ender Dragon.",
+  "advancements.skynyx.beacon_active.title": "Beacon",
+  "advancements.skynyx.beacon_active.description": "Build and activate a beacon.",
+  "advancements.skynyx.portal_frame.title": "Road to the End",
+  "advancements.skynyx.portal_frame.description": "Obtain an End Portal Frame.",
+  "advancements.skynyx.nether_portal.title": "Nether Veteran",
+  "advancements.skynyx.nether_portal.description": "Enter the Nether.",
+  "advancements.skynyx.final_stage.title": "On the Threshold of Eternity",
+  "advancements.skynyx.final_stage.description": "Reach Stage 32.",
+  "advancements.skynyx.deep_dark.title": "The Abyss",
+  "advancements.skynyx.deep_dark.description": "Obtain your first Sculk block.",
+  "advancements.skynyx.first_night.title": "Survivor",
+  "advancements.skynyx.first_night.description": "Sleep through the first night.",
+  "advancements.skynyx.first_enchant.title": "Enchanter",
+  "advancements.skynyx.first_enchant.description": "Enchant your first item.",
+  "advancements.skynyx.gold_rush.title": "Gold Rush",
+  "advancements.skynyx.gold_rush.description": "Obtain gold ore."
 }

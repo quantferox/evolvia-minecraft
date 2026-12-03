@@ -1,0 +1,17 @@
+{
+  "display": {
+    "icon": {"id": "minecraft:end_portal_frame"},
+    "title": {"translate": "advancements.skynyx.portal_frame.title"},
+    "description": {"translate": "advancements.skynyx.portal_frame.description"},
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true
+  },
+  "parent": "skynyx:skynyx/nether_portal",
+  "criteria": {
+    "get_frame": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {"items": [{"items": "minecraft:end_portal_frame"}]}
+    }
+  }
+}
