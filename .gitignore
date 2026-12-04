@@ -1,19 +1,33 @@
-# Gradle
+# GRADLE #
 .gradle/
 build/
 out/
+classes/
 
-# IDE
+# ECLIPSE #
+*.launch
+
+# IDEA #
 .idea/
 *.iml
 *.ipr
 *.iws
-.vscode/
 
-# Fabric Loom
-.fabric/
+# VSCODE #
+.settings/
+.vscode/
+bin/
+.classpath
+.project
+
+# MACOS #
+*.DS_Store
+
+# FABRIC #
 run/
 
-# OS
-.DS_Store
-Thumbs.db
+# JAVA #
+hs_err_*.log
+replay_*.log
+*.hprof
+*.jfr
