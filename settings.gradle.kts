@@ -12,4 +12,4 @@ pluginManagement{
   }
 }
 
-rootProject.name = "skymorph"
+rootProject.name = "evolvia"

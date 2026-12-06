@@ -7,8 +7,8 @@ import net.minecraft.resources.Identifier;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
-public class SkyMorph implements ModInitializer {
-	public static final String MOD_ID = "skymorph";
+public class Evolvia implements ModInitializer {
+	public static final String MOD_ID = "evolvia";
 
 	// This logger is used to write text to the console and the log file.
 	// It is considered best practice to use your mod id as the logger's name.
