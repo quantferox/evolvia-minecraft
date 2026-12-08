@@ -1,0 +1,25 @@
+{
+  "parent": "evolvia:evolvia/root",
+  "display": {
+    "icon": {
+      "id": "minecraft:beacon"
+    },
+    "title": {
+      "translate": "advancement.evolvia.beacon_active"
+    },
+    "description": {
+      "translate": "advancement.evolvia.beacon_active.desc"
+    },
+    "frame": "goal"
+  },
+  "criteria": {
+    "constructed": {
+      "trigger": "minecraft:construct_beacon"
+    }
+  },
+  "requirements": [
+    [
+      "constructed"
+    ]
+  ]
+}

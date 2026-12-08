@@ -1,0 +1,25 @@
+{
+  "parent": "evolvia:evolvia/first_break",
+  "display": {
+    "icon": {
+      "id": "minecraft:wooden_pickaxe"
+    },
+    "title": {
+      "translate": "advancement.evolvia.breaks_100"
+    },
+    "description": {
+      "translate": "advancement.evolvia.breaks_100.desc"
+    },
+    "frame": "task"
+  },
+  "criteria": {
+    "won": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "requirements": [
+    [
+      "won"
+    ]
+  ]
+}

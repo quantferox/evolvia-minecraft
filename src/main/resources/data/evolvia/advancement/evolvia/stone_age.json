@@ -1,0 +1,25 @@
+{
+  "parent": "evolvia:evolvia/first_break",
+  "display": {
+    "icon": {
+      "id": "minecraft:stone"
+    },
+    "title": {
+      "translate": "advancement.evolvia.stone_age"
+    },
+    "description": {
+      "translate": "advancement.evolvia.stone_age.desc"
+    },
+    "frame": "task"
+  },
+  "criteria": {
+    "won": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "requirements": [
+    [
+      "won"
+    ]
+  ]
+}

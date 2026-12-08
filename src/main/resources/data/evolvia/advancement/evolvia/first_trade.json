@@ -1,0 +1,25 @@
+{
+  "parent": "evolvia:evolvia/builder_start",
+  "criteria": {
+    "traded": {
+      "trigger": "minecraft:villager_trade"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancement.evolvia.first_trade.desc"
+    },
+    "frame": "task",
+    "icon": {
+      "id": "minecraft:emerald"
+    },
+    "title": {
+      "translate": "advancement.evolvia.first_trade"
+    }
+  },
+  "requirements": [
+    [
+      "traded"
+    ]
+  ]
+}

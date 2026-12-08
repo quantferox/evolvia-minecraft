@@ -1,0 +1,25 @@
+{
+  "parent": "evolvia:evolvia/iron_dawn",
+  "display": {
+    "icon": {
+      "id": "minecraft:gold_ore"
+    },
+    "title": {
+      "translate": "advancement.evolvia.gold_rush"
+    },
+    "description": {
+      "translate": "advancement.evolvia.gold_rush.desc"
+    },
+    "frame": "goal"
+  },
+  "criteria": {
+    "won": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "requirements": [
+    [
+      "won"
+    ]
+  ]
+}

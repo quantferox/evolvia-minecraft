@@ -1,0 +1,25 @@
+{
+  "parent": "evolvia:evolvia/breaks_100",
+  "display": {
+    "icon": {
+      "id": "minecraft:stone_pickaxe"
+    },
+    "title": {
+      "translate": "advancement.evolvia.breaks_1000"
+    },
+    "description": {
+      "translate": "advancement.evolvia.breaks_1000.desc"
+    },
+    "frame": "task"
+  },
+  "criteria": {
+    "won": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "requirements": [
+    [
+      "won"
+    ]
+  ]
+}

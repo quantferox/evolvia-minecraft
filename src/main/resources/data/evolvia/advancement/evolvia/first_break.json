@@ -1,0 +1,25 @@
+{
+  "parent": "evolvia:evolvia/root",
+  "display": {
+    "icon": {
+      "id": "minecraft:dirt"
+    },
+    "title": {
+      "translate": "advancement.evolvia.first_break"
+    },
+    "description": {
+      "translate": "advancement.evolvia.first_break.desc"
+    },
+    "frame": "task"
+  },
+  "criteria": {
+    "won": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "requirements": [
+    [
+      "won"
+    ]
+  ]
+}

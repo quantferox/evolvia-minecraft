@@ -1,0 +1,25 @@
+{
+  "parent": "evolvia:evolvia/gold_rush",
+  "display": {
+    "icon": {
+      "id": "minecraft:diamond_ore"
+    },
+    "title": {
+      "translate": "advancement.evolvia.diamond_path"
+    },
+    "description": {
+      "translate": "advancement.evolvia.diamond_path.desc"
+    },
+    "frame": "goal"
+  },
+  "criteria": {
+    "won": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "requirements": [
+    [
+      "won"
+    ]
+  ]
+}

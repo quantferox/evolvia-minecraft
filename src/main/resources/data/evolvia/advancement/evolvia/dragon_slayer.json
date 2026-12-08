@@ -1,0 +1,34 @@
+{
+  "parent": "evolvia:evolvia/nether_portal",
+  "criteria": {
+    "slain": {
+      "conditions": {
+        "entity": {
+          "type": "minecraft:entity_properties",
+          "entity": "this",
+          "predicate": {
+            "minecraft:entity_type": "minecraft:ender_dragon"
+          }
+        }
+      },
+      "trigger": "minecraft:player_killed_entity"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancement.evolvia.dragon_slayer.desc"
+    },
+    "frame": "challenge",
+    "icon": {
+      "id": "minecraft:dragon_head"
+    },
+    "title": {
+      "translate": "advancement.evolvia.dragon_slayer"
+    }
+  },
+  "requirements": [
+    [
+      "slain"
+    ]
+  ]
+}

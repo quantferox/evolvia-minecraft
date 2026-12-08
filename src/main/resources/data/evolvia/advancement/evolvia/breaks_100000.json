@@ -1,0 +1,25 @@
+{
+  "parent": "evolvia:evolvia/breaks_50000",
+  "display": {
+    "icon": {
+      "id": "minecraft:netherite_pickaxe"
+    },
+    "title": {
+      "translate": "advancement.evolvia.breaks_100000"
+    },
+    "description": {
+      "translate": "advancement.evolvia.breaks_100000.desc"
+    },
+    "frame": "challenge"
+  },
+  "criteria": {
+    "won": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "requirements": [
+    [
+      "won"
+    ]
+  ]
+}

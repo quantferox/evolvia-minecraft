@@ -1,0 +1,25 @@
+{
+  "parent": "evolvia:evolvia/nether_visitor",
+  "display": {
+    "icon": {
+      "id": "minecraft:end_stone"
+    },
+    "title": {
+      "translate": "advancement.evolvia.end_traveler"
+    },
+    "description": {
+      "translate": "advancement.evolvia.end_traveler.desc"
+    },
+    "frame": "goal"
+  },
+  "criteria": {
+    "won": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "requirements": [
+    [
+      "won"
+    ]
+  ]
+}

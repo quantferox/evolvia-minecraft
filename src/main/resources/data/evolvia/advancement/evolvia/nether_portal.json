@@ -1,0 +1,28 @@
+{
+  "parent": "evolvia:evolvia/root",
+  "display": {
+    "icon": {
+      "id": "minecraft:obsidian"
+    },
+    "title": {
+      "translate": "advancement.evolvia.nether_portal"
+    },
+    "description": {
+      "translate": "advancement.evolvia.nether_portal.desc"
+    },
+    "frame": "task"
+  },
+  "criteria": {
+    "enter": {
+      "trigger": "minecraft:changed_dimension",
+      "conditions": {
+        "to": "minecraft:the_nether"
+      }
+    }
+  },
+  "requirements": [
+    [
+      "enter"
+    ]
+  ]
+}
