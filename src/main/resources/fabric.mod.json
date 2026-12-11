@@ -1,41 +1,32 @@
 {
-	"schemaVersion": 1,
-	"id": "evolvia",
-	"version": "${version}",
-	"name": "Evolvia",
-	"description": "This is an example description! Tell everyone what your mod is about!",
-	"authors": [
-		"Me!"
-	],
-	"contact": {
-		"homepage": "https://fabricmc.net/",
-		"sources": "https://github.com/FabricMC/fabric-example-mod"
-	},
-	"license": "CC0-1.0",
-	"icon": "assets/evolvia/icon.png",
-	"environment": "*",
-	"entrypoints": {
-		"main": [
-			"dev.quantferox.Evolvia"
-		],
-		"client": [
-			"dev.quantferox.client.EvolviaClient"
-		],
-		"fabric-datagen": [
-			"dev.quantferox.client.EvolviaDataGenerator"
-		]
-	},
-	"mixins": [
-		"evolvia.mixins.json",
-		{
-			"config": "evolvia.client.mixins.json",
-			"environment": "client"
-		}
-	],
-	"depends": {
-		"fabricloader": ">=0.20.1",
-		"minecraft": "~26.4",
-		"java": ">=25",
-		"fabric-api": "*"
-	}
+  "schemaVersion": 1,
+  "id": "evolvia",
+  "version": "${version}",
+  "name": "Evolvia",
+  "description": "From the void, a world is born. Discover the elements, shape your own world, and evolve beyond the limits of creation.",
+  "authors": [
+    "QuantFerox"
+  ],
+  "contact": {
+    "homepage": "https://github.com/QuantFerox",
+    "sources": "https://github.com/QuantFerox/evolvia-minecraft"
+  },
+  "license": "MIT",
+  "icon": "assets/evolvia/icon.jpg",
+  "environment": "*",
+  "entrypoints": {
+    "main": [
+      "dev.quantferox.Evolvia"
+    ],
+    "client": [
+      "dev.quantferox.client.EvolviaClient"
+    ]
+  },
+  "mixins": [],
+  "depends": {
+    "fabricloader": ">=0.20.1",
+    "minecraft": "~26.4",
+    "java": ">=25",
+    "fabric-api": "*"
+  }
 }
