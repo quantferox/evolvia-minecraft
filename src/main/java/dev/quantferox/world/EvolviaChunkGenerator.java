@@ -36,11 +36,11 @@ public abstract class EvolviaChunkGenerator extends ChunkGenerator {
   public static final int GEN_DEPTH = 384;
   public static final int SEA_LEVEL = 63;
   public static final int CHUNK_SIZE = 16;
-  public static final int SAFE_PLATFORM_Y = 70;
+  public static final int SAFE_PLATFORM_Y = 69;
   public static final int SAFE_PLATFORM_SIZE = 1;
   public static final Block SAFE_PLATFORM_BLOCK = Blocks.BEDROCK;
   public static final int SPAWN_X = 0;
-  public static final int SPAWN_Y = 72;
+  public static final int SPAWN_Y = 71;
   public static final int SPAWN_Z = 0;
 
   protected final BiomeSource biomeSource;
@@ -75,7 +75,7 @@ public abstract class EvolviaChunkGenerator extends ChunkGenerator {
     if (liquid != null) {
       for (int x = 0; x < CHUNK_SIZE; x++) {
         for (int z = 0; z < CHUNK_SIZE; z++) {
-          for (int y = MIN_Y; y <= SEA_LEVEL; y++) {
+          for (int y = MIN_Y; y <= SAFE_PLATFORM_Y; y++) {
             chunk.setBlockState(
                 new BlockPos(chunkPos.getMinBlockX() + x, y, chunkPos.getMinBlockZ() + z),
                 liquid.defaultBlockState(), 0);

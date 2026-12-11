@@ -1,0 +1,8 @@
+{
+  "replace": false,
+  "values": [
+    "evolvia:void",
+    "evolvia:water",
+    "evolvia:lava"
+  ]
+}

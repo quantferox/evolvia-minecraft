@@ -28,5 +28,8 @@
     "minecraft": "~26.4",
     "java": ">=25",
     "fabric-api": "*"
+  },
+  "custom_data": {
+    "suppress_experimental_settings_warning": true
   }
 }
